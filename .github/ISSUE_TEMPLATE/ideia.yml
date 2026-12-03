@@ -1,0 +1,15 @@
+name: 💡 Ideia ou novo site de vagas
+description: Sugira uma melhoria ou um site para o bot buscar
+labels: [melhoria]
+body:
+  - type: textarea
+    id: ideia
+    attributes:
+      label: Qual a ideia?
+    validations:
+      required: true
+  - type: input
+    id: site
+    attributes:
+      label: Site de vagas (se for o caso)
+      placeholder: https://...

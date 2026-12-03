@@ -1,0 +1,117 @@
+# ============================================================================
+#  CONFIGURAÇÃO DO SEU BOT DE VAGAS
+#  Edite este arquivo com o SEU perfil. Tudo que está aqui é exemplo
+#  (um dev front-end fictício em Curitiba) — troque pelos seus dados.
+#  Dica: guia completo de cada opção em docs/CONFIGURACAO.md
+# ============================================================================
+
+# ---------------------------------------------------------------- seu perfil
+perfil:
+  nome: "Caio"                   # aparece na saudação do bot
+  cargo: "Desenvolvedor Front-end"   # aparece nas mensagens e na pesquisa de salário
+
+  # Palavras que o TÍTULO da vaga precisa ter (pelo menos uma). Filtra o assunto.
+  # Vale o começo da palavra: "desenvolv" pega desenvolvedor, desenvolvedora, desenvolvimento.
+  palavras_titulo: [front-end, frontend, front end, react, desenvolvedor front, web developer]
+
+  # Termos pesquisados em cada site (Gupy, LinkedIn…). Poucos e certeiros funcionam melhor.
+  termos_busca:
+    - Desenvolvedor Front-end
+    - Desenvolvedor React
+    - Front-end Developer
+
+  # Nível principal que você procura: junior, pleno ou senior
+  nivel: pleno
+  # Outros níveis aceitos, mas só com nota alta (chegam num bloco separado). Deixe {} para nenhum.
+  niveis_extras:
+    senior: 90
+
+  # Suas habilidades e o peso de cada uma (quanto mais importante, maior o peso — use 1 a 8)
+  habilidades:
+    react: 8
+    typescript: 8
+    javascript: 5
+    next.js: 5
+    css: 4
+    tailwind: 3
+    jest: 3
+    figma: 2
+    git: 1
+
+  # O que você NÃO sabe e costuma aparecer nas vagas → desconta pontos e aparece em "O que falta"
+  # (formato  termo: nome bonito)
+  lacunas:
+    angular: Angular
+    vue: Vue.js
+    react native: React Native (mobile)
+    flutter: Flutter
+
+  # Área de negócio em que você tem experiência (dá +10 se a vaga for dessa área)
+  dominio:
+    nome: "e-commerce"
+    palavras: [e-commerce, ecommerce, varejo, marketplace, loja virtual]
+
+  # Seu inglês: basico, intermediario, avancado ou fluente.
+  # Vagas que EXIGEM um nível acima do seu (não só "desejável") são descartadas.
+  ingles: basico
+
+  # Tipos de contrato que você aceita: CLT, PJ, cooperado, estágio, temporário
+  # Vagas que não dizem o tipo sempre passam.
+  contratos: [CLT, PJ]
+
+  # Vagas afirmativas EXCLUSIVAS para algum público só chegam se o público estiver aqui.
+  # Opções: mulheres, pessoas_negras, indigenas, lgbt, pcd, 50mais. Deixe [] para barrar todas.
+  afirmativas: []
+
+  # Faixa salarial de referência (aparece no botão "Pesquisar salário")
+  salario: { clt: [7000, 10000], pj: [10000, 14000] }
+
+# ---------------------------------------------------------------- onde você aceita trabalhar
+localizacao:
+  # Remoto no Brasil todo sempre vale. Híbrido/presencial só nestas cidades:
+  cidade: Curitiba
+  estado: Paraná
+  regiao: [curitiba, são josé dos pinhais, sao jose dos pinhais, colombo, pinhais, araucária,
+           campo largo, almirante tamandaré, fazenda rio grande]
+  fuso_horario: -3               # horas em relação a UTC (Brasília = -3)
+  aceitar_exterior: false        # true = aceita vagas remotas de empresas de fora
+
+# ---------------------------------------------------------------- notas de corte (0–100)
+notas:
+  imediato: 75                   # 75+ → chega na hora
+  resumo_diario: 70              # 70–74 → vai no resumo diário; abaixo disso, descartada
+
+# ---------------------------------------------------------------- horários (do seu fuso)
+horarios_busca: ["07:40", "18:20"]
+horario_resumo_diario: "20:00"
+pausar: false                    # true = pausa suas buscas automáticas (ex.: arranjou emprego!)
+
+# ---------------------------------------------------------------- fontes (liga/desliga)
+fontes:
+  gupy: true
+  linkedin: true                 # vagas públicas; o bot limita a 4 min por busca
+  inhire: true                   # só as empresas listadas abaixo
+  vaguinhas: true
+  remotar: true                  # em teste: os nomes de campo ainda não foram confirmados
+
+# InHire: cada empresa tem página própria (nome.inhire.app). Coloque o "nome".
+# Também dá para adicionar pelo bot: /empresas add link-ou-nome
+inhire_empresas: []      # ex.: [minhaempresa, outraempresa]
+
+# Avançado: sites com sitemap + ficha JSON-LD (veja docs/FONTES.md). Ex.: {MeuSite: "https://..."}
+sites_extras: {}
+
+# ---------------------------------------------------------------- grupo (opcional)
+# O bot também pode postar vagas num grupo do Telegram (ex.: amigos procurando estágio).
+# Ative aqui e, no grupo, mande /grupo.
+grupo:
+  ativo: false
+  titulo: "vagas de dev – estágio, trainee e júnior"
+  # O título precisa ter uma palavra da área E uma do nível:
+  palavras_area: [desenvolv, developer, dev, programad, software, front, back, full stack, mobile, web]
+  palavras_nivel: [estágio, estagio, estagiário, intern, trainee, júnior, junior, jr, aprendiz]
+  termos_busca: [estágio desenvolvimento, desenvolvedor júnior, programador júnior, trainee tecnologia]
+  termos_exterior: [junior software developer, software engineer intern]   # LinkedIn mundo todo
+  afirmativas: []                # mesmas opções do perfil
+  horarios_busca: ["09:05", "18:35"]
+  horario_exterior: "13:30"      # vagas remotas de fora chegam todas juntas neste horário

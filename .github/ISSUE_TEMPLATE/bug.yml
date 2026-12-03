@@ -1,0 +1,21 @@
+name: 🐛 Algo não funciona
+description: Uma fonte parou, uma vaga veio errada ou o bot deu erro
+labels: [bug]
+body:
+  - type: textarea
+    id: oque
+    attributes:
+      label: O que aconteceu?
+      description: Ex.: "a Gupy aparece com 0 vagas", "veio uma vaga presencial de outra cidade"
+    validations:
+      required: true
+  - type: textarea
+    id: diag
+    attributes:
+      label: Resultado do /buscar ou /diag
+      description: Cole o texto (sem token nem dados pessoais)
+      render: text
+  - type: input
+    id: link
+    attributes:
+      label: Link da vaga (se for sobre uma vaga específica)
